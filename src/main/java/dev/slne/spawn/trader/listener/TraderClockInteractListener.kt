@@ -1,9 +1,9 @@
 package dev.slne.spawn.trader.listener
 
-import dev.slne.spawn.trader.plugin
 import dev.slne.spawn.trader.service.traderVisibilityService
 import dev.slne.spawn.trader.task.TimeTask
-import dev.slne.surf.api.core.messages.adventure.sendText
+import dev.slne.spawn.trader.util.isTraderClock
+import dev.slne.surf.core.api.SurfCoreApi
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerInteractEvent
@@ -14,7 +14,7 @@ object TraderClockInteractListener : Listener {
         val player = event.player
         val heldItem = player.inventory.itemInMainHand
 
-        if (!heldItem.isSimilar(plugin.spawnTradersClockItem)) {
+        if (!heldItem.isTraderClock()) {
             return
         }
 
@@ -32,10 +32,11 @@ object TraderClockInteractListener : Listener {
             val remainingHours = remainingMinutes / 60
             val minutesPart = remainingMinutes % 60
 
-            player.sendText {
-                appendInfoPrefix()
-                info("Der alte Händler ist derzeit am Spawn und verschwindet in ${remainingHours}h ${minutesPart}m.")
-            }
+            SurfCoreApi.sendTranslated(
+                player, "spawn-trader.clock.visible",
+                "hours" to remainingHours,
+                "minutes" to minutesPart,
+            )
         } else {
             val fullTime = TimeTask.world.fullTime
             val currentDay = (fullTime / 24000).toInt()
@@ -48,10 +49,12 @@ object TraderClockInteractListener : Listener {
             val realHours = realMinutes / 60
             val minutesPart = realMinutes % 60
 
-            player.sendText {
-                appendInfoPrefix()
-                info("Der alte Händler ist derzeit unterwegs und erscheint in ${nextVisibleDay - currentDay} Minecraft-Tagen (${realHours}h ${minutesPart}m Echtzeit), solange es nicht regnet.")
-            }
+            SurfCoreApi.sendTranslated(
+                player, "spawn-trader.clock.hidden",
+                "days" to nextVisibleDay - currentDay,
+                "hours" to realHours,
+                "minutes" to minutesPart,
+            )
         }
     }
 }

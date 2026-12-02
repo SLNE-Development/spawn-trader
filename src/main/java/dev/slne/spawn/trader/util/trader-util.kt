@@ -1,10 +1,9 @@
 package dev.slne.spawn.trader.util
 
-import dev.slne.surf.api.core.messages.builder.SurfComponentBuilder
 import net.kyori.adventure.text.format.TextColor
-import net.kyori.adventure.text.format.TextDecoration
 
-fun SurfComponentBuilder.traderColored(text: Any, vararg decoration: TextDecoration) =
-    coloredComponent(text.toString(), TextColor.color(167, 245, 66), *decoration)
+/** Namespace of this plugin's texts (`src/main/resources/i18n/spawn-trader`). */
+const val TRANSLATION_NAMESPACE = "spawn-trader"
 
-fun formatPrice(price: Int) = "%,d".format(price).replace(',', '.') + "CC"
+/** The trader's green, used for the names of the trades. */
+val TRADER_COLOR: TextColor = TextColor.color(167, 245, 66)

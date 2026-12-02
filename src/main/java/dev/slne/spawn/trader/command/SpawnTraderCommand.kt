@@ -9,7 +9,7 @@ import dev.slne.spawn.trader.plugin
 import dev.slne.spawn.trader.service.traderVisibilityService
 import dev.slne.spawn.trader.task.TimeTask
 import dev.slne.spawn.trader.util.PermissionRegistry
-import dev.slne.surf.api.core.messages.adventure.sendText
+import dev.slne.surf.core.api.SurfCoreApi
 
 fun spawnTraderCommand() = commandTree("spawnTrader") {
     withPermission(PermissionRegistry.COMMAND)
@@ -30,10 +30,11 @@ fun spawnTraderCommand() = commandTree("spawnTrader") {
                 val remainingHours = remainingMinutes / 60
                 val minutesPart = remainingMinutes % 60
 
-                sender.sendText {
-                    appendInfoPrefix()
-                    info("Der Spawn-Trader ist derzeit sichtbar und verschwindet in ${remainingHours}h ${minutesPart}m Echtzeit.")
-                }
+                SurfCoreApi.sendTranslated(
+                    sender, "spawn-trader.status.visible",
+                    "hours" to remainingHours,
+                    "minutes" to minutesPart,
+                )
             } else {
                 val fullTime = TimeTask.world.fullTime
                 val currentDay = (fullTime / 24000).toInt()
@@ -46,10 +47,12 @@ fun spawnTraderCommand() = commandTree("spawnTrader") {
                 val realHours = realMinutes / 60
                 val minutesPart = realMinutes % 60
 
-                sender.sendText {
-                    appendInfoPrefix()
-                    info("Der Spawn-Trader erscheint in ${nextVisibleDay - currentDay} Minecraft-Tagen (${realHours}h ${minutesPart}m Echtzeit), solange es nicht regnet.")
-                }
+                SurfCoreApi.sendTranslated(
+                    sender, "spawn-trader.status.hidden",
+                    "days" to nextVisibleDay - currentDay,
+                    "hours" to realHours,
+                    "minutes" to minutesPart,
+                )
             }
         }
     }
@@ -67,10 +70,7 @@ fun spawnTraderCommand() = commandTree("spawnTrader") {
                     world.fullTime = nextDayStart
                 }
 
-                sender.sendText {
-                    appendSuccessPrefix()
-                    success("Der aktuelle Spawn-Trader-Tag wurde übersprungen.")
-                }
+                SurfCoreApi.sendTranslated(sender, "spawn-trader.skip.day-skipped")
             } else {
                 val nextVisibleDay = ((currentDay / 10) + 1) * 10
                 val nextVisibleTick = nextVisibleDay * 24000L
@@ -80,10 +80,7 @@ fun spawnTraderCommand() = commandTree("spawnTrader") {
                 }
 
 
-                sender.sendText {
-                    appendSuccessPrefix()
-                    success("Die Zeit wurde bis zum nächsten Spawn-Trader-Tag vorgespult.")
-                }
+                SurfCoreApi.sendTranslated(sender, "spawn-trader.skip.fast-forwarded")
             }
         }
     }
