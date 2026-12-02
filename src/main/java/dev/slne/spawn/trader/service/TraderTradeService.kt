@@ -3,8 +3,7 @@ package dev.slne.spawn.trader.service
 import com.github.shynixn.mccoroutine.folia.entityDispatcher
 import dev.slne.spawn.trader.plugin
 import dev.slne.spawn.trader.trades.Trades
-import dev.slne.spawn.trader.util.formatPrice
-import dev.slne.surf.api.core.messages.adventure.sendText
+import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.core.api.player.SurfPlayer
 import dev.slne.surf.core.api.transaction.SurfTransactionApi
 import dev.slne.surf.core.api.transaction.TransactionResult
@@ -23,10 +22,7 @@ class TraderTradeService {
         val started = inProcess.add(uuid)
 
         if (!started) {
-            player.sendText {
-                appendErrorPrefix()
-                error("Bitte warte, bis dein aktueller Kauf abgeschlossen ist.")
-            }
+            SurfCoreApi.sendTranslated(player, "spawn-trader.buy.in-progress")
             return
         }
 
@@ -37,50 +33,32 @@ class TraderTradeService {
                 SurfPlayer(uuid).withdraw(price.toBigDecimal(), SurfTransactionApi.defaultCurrency)
 
             when (result) {
-                is TransactionResult.DatabaseError -> {
-                    player.sendText {
-                        appendErrorPrefix()
-                        error("Ein Fehler ist aufgetreten. Bitte versuche es später erneut.")
-                    }
-                }
+                is TransactionResult.DatabaseError ->
+                    SurfCoreApi.sendTranslated(player, "spawn-trader.buy.database-error")
 
-                TransactionResult.SenderInsufficientFunds -> {
-                    player.sendText {
-                        appendErrorPrefix()
-                        error("Der Händler hat nicht genug Geld, um den Kauf abzuschließen. Bitte versuche es später erneut.")
-                    }
-                }
+                TransactionResult.SenderInsufficientFunds ->
+                    SurfCoreApi.sendTranslated(player, "spawn-trader.buy.trader-insufficient-funds")
 
-                TransactionResult.ReceiverInsufficientFunds -> {
-                    player.sendText {
-                        appendErrorPrefix()
-                        error("Du hast nicht genug Geld, um diesen Kauf abzuschließen.")
-                    }
-                }
+                TransactionResult.ReceiverInsufficientFunds ->
+                    SurfCoreApi.sendTranslated(player, "spawn-trader.buy.insufficient-funds")
 
-                is TransactionResult.CurrencyDisabled, is TransactionResult.TransfersLocked -> {
-                    player.sendText {
-                        appendErrorPrefix()
-                        error("Käufe sind derzeit nicht möglich. Bitte versuche es später erneut.")
-                    }
-                }
+                is TransactionResult.CurrencyDisabled, is TransactionResult.TransfersLocked ->
+                    SurfCoreApi.sendTranslated(player, "spawn-trader.buy.unavailable")
 
                 is TransactionResult.Success, is TransactionResult.TransferSuccess -> {
+                    val language = SurfCoreApi.language(player)
+
                     withContext(plugin.entityDispatcher(player)) {
-                        player.inventory.addItem(trade.singleItem).forEach { (_, stack) ->
+                        player.inventory.addItem(trade.item(language)).forEach { (_, stack) ->
                             player.world.dropItem(player.location, stack).owner = uuid
                         }
                     }
 
-                    player.sendText {
-                        appendSuccessPrefix()
-                        success("Du hast ")
-                        variableValue("1x ")
-                        append(trade.displayName)
-                        success(" für ")
-                        variableValue(formatPrice(price))
-                        success(" gekauft!")
-                    }
+                    SurfCoreApi.sendTranslated(
+                        player, "spawn-trader.buy.success",
+                        "item" to trade.displayName(language),
+                        "price" to price,
+                    )
                 }
             }
         } finally {

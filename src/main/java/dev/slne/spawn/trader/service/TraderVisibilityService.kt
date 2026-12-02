@@ -6,36 +6,36 @@ import com.github.shynixn.mccoroutine.folia.launch
 import dev.slne.spawn.trader.gui.SpawnTraderView
 import dev.slne.spawn.trader.plugin
 import dev.slne.spawn.trader.task.TimeTask
-import dev.slne.surf.api.core.font.toSmallCaps
-import dev.slne.surf.api.core.messages.adventure.buildText
 import dev.slne.surf.api.core.util.mutableObject2ObjectMapOf
 import dev.slne.surf.api.core.util.toObjectSet
+import dev.slne.surf.core.api.SurfCoreApi
+import dev.slne.surf.core.api.i18n.SurfTranslationsApi
 import dev.slne.surf.npc.api.dsl.npc
 import dev.slne.surf.npc.api.npc.Npc
 import dev.slne.surf.npc.api.npc.skin.NpcSkin
 import dev.slne.surf.npc.api.npc.skin.NpcSkinPart
 import kotlinx.coroutines.withContext
 import me.devnatan.inventoryframework.context.RenderContext
-import net.kyori.adventure.text.format.TextDecoration
 import org.bukkit.Bukkit
 import org.bukkit.Location
 import org.bukkit.entity.EntityType
+import kotlin.random.Random
 
 val traderVisibilityService = TraderVisibilityService()
 
-private val leaveMessages = listOf(
-    "Der geheimnisvolle Händler zieht sich in die Schatten zurück...",
-    "Ein leiser Wind weht über den Spawn, der Händler ist verschwunden...",
-    "Die Präsenz des Händlers verblasst – er hat den Spawn verlassen...",
-    "Mit einem letzten Rascheln verschwindet der Händler aus dem Spawn..."
-)
+/** Number of variants of each broadcast: `spawn-trader.broadcast.appear-1` … `-4`, `leave-1` … `-4`. */
+private const val BROADCAST_VARIANTS = 4
 
-private val appearMessages = listOf(
-    "Ein geheimnisvoller Händler ist am Spawn erschienen!",
-    "Aus den Schatten tritt ein wandernder Händler am Spawn hervor...",
-    "Ein fremder Händler hat den Spawn betreten...",
-    "Ein leises Rascheln kündigt die Ankunft eines Händlers am Spawn an...",
-)
+/** The NPC name is one for all viewers, so it is shown in German, the network's default. */
+private const val NPC_NAME_LANGUAGE = "de"
+
+/** Sends a random variant of the broadcast [kind] to every player in their language and to the console. */
+private fun broadcastRandom(kind: String) {
+    val key = "spawn-trader.broadcast.$kind-${Random.nextInt(1, BROADCAST_VARIANTS + 1)}"
+
+    Bukkit.getOnlinePlayers().forEach { SurfCoreApi.sendTranslated(it, key) }
+    SurfCoreApi.sendTranslated(Bukkit.getConsoleSender(), key)
+}
 
 class TraderVisibilityService {
     var visible = false
@@ -80,7 +80,7 @@ class TraderVisibilityService {
         SpawnTraderLocations.entries.forEach {
             val npc = npc {
                 displayName {
-                    variableValue("Fahrender Händler".toSmallCaps(), TextDecoration.BOLD)
+                    append(SurfTranslationsApi.translate(NPC_NAME_LANGUAGE, "spawn-trader.npc.name"))
                 }
                 uniqueName = "spawn_trader_${it.name.lowercase()}"
                 location = it.location
@@ -96,10 +96,7 @@ class TraderVisibilityService {
             npcs[it.name] = npc
         }
 
-        Bukkit.broadcast(buildText {
-            appendInfoPrefix()
-            info(appearMessages.random())
-        })
+        broadcastRandom("appear")
     }
 
     private suspend fun hideNpc() {
@@ -120,10 +117,7 @@ class TraderVisibilityService {
             }
         }
 
-        Bukkit.broadcast(buildText {
-            appendInfoPrefix()
-            info(leaveMessages.random())
-        })
+        broadcastRandom("leave")
     }
 
     enum class SpawnTraderLocations(

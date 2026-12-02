@@ -10,6 +10,14 @@ version = findProperty("version") as String
 dependencies {
     compileOnly("dev.slne.surf.npc:surf-npc-api:+")
     compileOnly(libs.surf.core.api.paper)
+
+    testImplementation(libs.surf.core.i18n)
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 surfPaperPluginApi {

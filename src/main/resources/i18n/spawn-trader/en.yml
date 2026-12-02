@@ -1,0 +1,54 @@
+# /spawntrader status
+spawn-trader.status.visible: '<info-prefix/><info>The spawn trader is currently visible and disappears in {hours}h {minutes}m real time.</info>'
+spawn-trader.status.hidden: '<info-prefix/><info>The spawn trader appears in {days, plural, one {# Minecraft day} other {# Minecraft days}} ({hours}h {minutes}m real time), as long as it does not rain.</info>'
+
+# /spawntrader skip
+spawn-trader.skip.day-skipped: '<success-prefix/><success>The current spawn trader day has been skipped.</success>'
+spawn-trader.skip.fast-forwarded: '<success-prefix/><success>Time has been fast-forwarded to the next spawn trader day.</success>'
+
+# right click with the trader's clock
+spawn-trader.clock.visible: '<info-prefix/><info>The old trader is at spawn right now and disappears in {hours}h {minutes}m.</info>'
+spawn-trader.clock.hidden: '<info-prefix/><info>The old trader is travelling right now and appears in {days, plural, one {# Minecraft day} other {# Minecraft days}} ({hours}h {minutes}m real time), as long as it does not rain.</info>'
+
+# buying in the menu ({item}: the trade's name, {price}: a number)
+spawn-trader.buy.in-progress: '<error-prefix/><error>Please wait until your current purchase is complete.</error>'
+spawn-trader.buy.database-error: '<error-prefix/><error>An error occurred. Please try again later.</error>'
+spawn-trader.buy.trader-insufficient-funds: '<error-prefix/><error>The trader does not have enough money to complete the purchase. Please try again later.</error>'
+spawn-trader.buy.insufficient-funds: '<error-prefix/><error>You do not have enough money to complete this purchase.</error>'
+spawn-trader.buy.unavailable: '<error-prefix/><error>Purchases are not possible right now. Please try again later.</error>'
+spawn-trader.buy.success: '<success-prefix/><success>You bought </success><var>1x </var>{item}<success> for </success><var>{price}CC</var><success>!</success>'
+
+# broadcasts when the trader appears or leaves (one is picked at random)
+spawn-trader.broadcast.appear-1: '<info-prefix/><info>A mysterious trader has appeared at spawn!</info>'
+spawn-trader.broadcast.appear-2: '<info-prefix/><info>A wandering trader steps out of the shadows at spawn...</info>'
+spawn-trader.broadcast.appear-3: '<info-prefix/><info>A stranger with wares has arrived at spawn...</info>'
+spawn-trader.broadcast.appear-4: '<info-prefix/><info>A soft rustling announces the arrival of a trader at spawn...</info>'
+spawn-trader.broadcast.leave-1: '<info-prefix/><info>The mysterious trader retreats into the shadows...</info>'
+spawn-trader.broadcast.leave-2: '<info-prefix/><info>A quiet wind blows across spawn, the trader has vanished...</info>'
+spawn-trader.broadcast.leave-3: '<info-prefix/><info>The trader''s presence fades – he has left spawn...</info>'
+spawn-trader.broadcast.leave-4: '<info-prefix/><info>With one last rustle, the trader disappears from spawn...</info>'
+
+# name above the trader NPCs (one name for everyone, shown in German)
+spawn-trader.npc.name: '<var><bold><smallcaps>Travelling Trader</smallcaps></bold></var>'
+
+# trader menu
+spawn-trader.menu.title: '<var><bold><smallcaps>Travelling Trader</smallcaps></bold></var>'
+spawn-trader.menu.close: '<primary><bold><smallcaps>Close</smallcaps></bold></primary>'
+# untagged text is white
+spawn-trader.menu.price: '<dark>▪</dark> <smallcaps>Price: </smallcaps><var>{price}CC</var>'
+spawn-trader.menu.buy-hint: '<var><smallcaps>Click to buy the item.</smallcaps></var>'
+spawn-trader.menu.invisible-item-frame-description: '<spacer><smallcaps>Invisible</smallcaps></spacer>'
+spawn-trader.menu.light-block-description: '<spacer><smallcaps>Light level: 15</smallcaps></spacer>'
+spawn-trader.menu.globe-banner-pattern-description: '<spacer><smallcaps>Globe banner pattern</smallcaps></spacer>'
+spawn-trader.menu.trader-clock-description: '<spacer><smallcaps>An ancient clock...</smallcaps></spacer>'
+
+# trade names (untagged text gets the trader's green)
+spawn-trader.trade.invisible-item-frame: '<bold><smallcaps>Invisible Item Frame</smallcaps></bold>'
+spawn-trader.trade.light-block: '<bold><smallcaps>Light Block</smallcaps></bold>'
+spawn-trader.trade.globe-banner-pattern: '<bold><smallcaps>Globe Banner Pattern</smallcaps></bold>'
+spawn-trader.trade.trader-clock: '<bold><smallcaps>Trader''s Clock</smallcaps></bold>'
+
+# the items a player receives (in the buyer's language)
+spawn-trader.item.trader-clock-name: '<var>Trader''s Clock</var>'
+spawn-trader.item.trader-clock-lore: '<spacer>An ancient clock...</spacer>'
+spawn-trader.item.invisible-item-frame-lore: '<var>Invisible</var>'

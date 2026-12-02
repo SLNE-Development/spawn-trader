@@ -1,44 +1,45 @@
 package dev.slne.spawn.trader.trades
 
-import dev.slne.spawn.trader.plugin
-import dev.slne.spawn.trader.util.traderColored
-import dev.slne.surf.api.core.font.toSmallCaps
-import dev.slne.surf.api.core.messages.adventure.buildText
+import dev.slne.spawn.trader.util.TRADER_COLOR
+import dev.slne.spawn.trader.util.traderClock
 import dev.slne.surf.api.paper.builder.buildLore
-import net.kyori.adventure.text.TextComponent
-import net.kyori.adventure.text.format.TextDecoration
+import dev.slne.surf.core.api.i18n.SurfTranslationsApi
+import net.kyori.adventure.text.Component
 import org.bukkit.Bukkit
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.ItemType
 
+/**
+ * @param key the trade's part of its translation keys (`spawn-trader.trade.<key>`,
+ *   `spawn-trader.menu.<key>-description`)
+ * @param createItem the item a buyer receives, with its texts in the given language
+ */
 @Suppress("UnstableApiUsage")
-enum class Trades(val displayName: TextComponent, val singleItem: ItemStack, val price: Int) {
-    INVISIBLE_ITEM_FRAME(
-        buildText { traderColored("Unsichtbarer Itemrahmen".toSmallCaps(), TextDecoration.BOLD) },
+enum class Trades(
+    private val key: String,
+    val price: Int,
+    private val createItem: (language: String) -> ItemStack,
+) {
+    INVISIBLE_ITEM_FRAME("invisible-item-frame", 100, { language ->
         Bukkit.getItemFactory()
             .createItemStack("item_frame[entity_data={id:\"minecraft:item_frame\",Invisible:1b}]")
             .apply {
                 buildLore {
-                    line {
-                        variableValue("Unsichtbar")
-                    }
+                    +SurfTranslationsApi.translate(language, "spawn-trader.item.invisible-item-frame-lore")
                 }
-            },
-        100
-    ),
-    LIGHT_BLOCK(
-        buildText { traderColored("Lichtblock".toSmallCaps(), TextDecoration.BOLD) },
-        ItemType.LIGHT.createItemStack(),
-        50
-    ),
-    GLOBE_BANNER_PATTERN(
-        buildText { traderColored("Globus Banner-Muster".toSmallCaps(), TextDecoration.BOLD) },
-        ItemType.GLOBE_BANNER_PATTERN.createItemStack(),
-        1000
-    ),
-    TRADER_CLOCK(
-        buildText { traderColored("Händlers Uhr".toSmallCaps(), TextDecoration.BOLD) },
-        plugin.spawnTradersClockItem,
-        10000
-    )
+            }
+    }),
+    LIGHT_BLOCK("light-block", 50, { ItemType.LIGHT.createItemStack() }),
+    GLOBE_BANNER_PATTERN("globe-banner-pattern", 1000, { ItemType.GLOBE_BANNER_PATTERN.createItemStack() }),
+    TRADER_CLOCK("trader-clock", 10000, { language -> traderClock(language) });
+
+    /** Translation key of the description line in the trader's menu. */
+    val descriptionKey: String get() = "spawn-trader.menu.$key-description"
+
+    /** The trade's name in [language], in the trader's green. */
+    fun displayName(language: String): Component =
+        SurfTranslationsApi.translate(language, "spawn-trader.trade.$key").colorIfAbsent(TRADER_COLOR)
+
+    /** One item of this trade with its texts in [language]. */
+    fun item(language: String): ItemStack = createItem(language)
 }
