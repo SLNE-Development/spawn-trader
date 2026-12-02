@@ -5,9 +5,9 @@ import dev.slne.spawn.trader.plugin
 import dev.slne.spawn.trader.trades.Trades
 import dev.slne.spawn.trader.util.formatPrice
 import dev.slne.surf.api.core.messages.adventure.sendText
-import dev.slne.surf.transaction.api.currency.Currency
-import dev.slne.surf.transaction.api.transaction.TransactionResult
-import dev.slne.surf.transaction.api.user.TransactionUser
+import dev.slne.surf.core.api.player.SurfPlayer
+import dev.slne.surf.core.api.transaction.SurfTransactionApi
+import dev.slne.surf.core.api.transaction.TransactionResult
 import kotlinx.coroutines.withContext
 import org.bukkit.entity.Player
 import java.util.*
@@ -34,7 +34,7 @@ class TraderTradeService {
             val price = trade.price
 
             val result =
-                TransactionUser[uuid].withdraw(price.toBigDecimal(), Currency.default())
+                SurfPlayer(uuid).withdraw(price.toBigDecimal(), SurfTransactionApi.defaultCurrency)
 
             when (result) {
                 is TransactionResult.DatabaseError -> {
@@ -58,7 +58,14 @@ class TraderTradeService {
                     }
                 }
 
-                else -> {
+                is TransactionResult.CurrencyDisabled, is TransactionResult.TransfersLocked -> {
+                    player.sendText {
+                        appendErrorPrefix()
+                        error("Käufe sind derzeit nicht möglich. Bitte versuche es später erneut.")
+                    }
+                }
+
+                is TransactionResult.Success, is TransactionResult.TransferSuccess -> {
                     withContext(plugin.entityDispatcher(player)) {
                         player.inventory.addItem(trade.singleItem).forEach { (_, stack) ->
                             player.world.dropItem(player.location, stack).owner = uuid
