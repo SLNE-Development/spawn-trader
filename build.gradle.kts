@@ -9,7 +9,7 @@ version = findProperty("version") as String
 
 dependencies {
     compileOnly("dev.slne.surf.npc:surf-npc-api:+")
-    compileOnly("dev.slne.surf.transaction:surf-transaction-api:+")
+    compileOnly("dev.slne.surf.core:surf-core-api-common:3.0.0")
 }
 
 surfPaperPluginApi {
@@ -21,6 +21,6 @@ surfPaperPluginApi {
 
     serverDependencies {
         registerRequired("surf-npc-paper")
-        registerRequired("surf-transaction-paper")
+        registerRequired("surf-core-paper")
     }
 }
