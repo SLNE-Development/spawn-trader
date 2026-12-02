@@ -9,7 +9,7 @@ version = findProperty("version") as String
 
 dependencies {
     compileOnly("dev.slne.surf.npc:surf-npc-api:+")
-    compileOnly("dev.slne.surf.core:surf-core-api-common:3.0.0")
+    compileOnly(libs.surf.core.api.paper)
 }
 
 surfPaperPluginApi {
