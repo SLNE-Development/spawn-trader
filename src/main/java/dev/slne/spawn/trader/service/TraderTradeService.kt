@@ -5,9 +5,9 @@ import dev.slne.spawn.trader.plugin
 import dev.slne.spawn.trader.trades.Trades
 import dev.slne.spawn.trader.util.formatPrice
 import dev.slne.surf.api.core.messages.adventure.sendText
-import dev.slne.surf.core.api.transaction.currency.Currency
+import dev.slne.surf.core.api.player.SurfPlayer
+import dev.slne.surf.core.api.transaction.SurfTransactionApi
 import dev.slne.surf.core.api.transaction.TransactionResult
-import dev.slne.surf.core.api.transaction.user.TransactionUser
 import kotlinx.coroutines.withContext
 import org.bukkit.entity.Player
 import java.util.*
@@ -34,7 +34,7 @@ class TraderTradeService {
             val price = trade.price
 
             val result =
-                TransactionUser[uuid].withdraw(price.toBigDecimal(), Currency.default())
+                SurfPlayer(uuid).withdraw(price.toBigDecimal(), SurfTransactionApi.defaultCurrency)
 
             when (result) {
                 is TransactionResult.DatabaseError -> {
