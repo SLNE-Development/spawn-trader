@@ -1,4 +1,4 @@
-rootProject.name = "spawn-trader"
+rootProject.name = "surf-spawn-trader"
 
 pluginManagement {
     repositories {
