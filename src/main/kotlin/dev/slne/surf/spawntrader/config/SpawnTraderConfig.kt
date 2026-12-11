@@ -1,4 +1,4 @@
-was package dev.slne.surf.spawntrader.config
+package dev.slne.surf.spawntrader.config
 
 import dev.slne.surf.api.core.config.SpongeYmlConfigClass
 import dev.slne.surf.spawntrader.plugin
