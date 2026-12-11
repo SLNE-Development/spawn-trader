@@ -1,22 +1,40 @@
-# /spawntrader status
+# /surfspawntrader status
 spawn-trader.status.visible: '<info-prefix/><info>The spawn trader is currently visible and disappears in {hours}h {minutes}m real time.</info>'
 spawn-trader.status.hidden: '<info-prefix/><info>The spawn trader appears in {days, plural, one {# Minecraft day} other {# Minecraft days}} ({hours}h {minutes}m real time), as long as it does not rain.</info>'
 
-# /spawntrader skip
+# /surfspawntrader skip
 spawn-trader.skip.day-skipped: '<success-prefix/><success>The current spawn trader day has been skipped.</success>'
 spawn-trader.skip.fast-forwarded: '<success-prefix/><success>Time has been fast-forwarded to the next spawn trader day.</success>'
+
+# /surfspawntrader reload
+spawn-trader.reload.done: '<success-prefix/><success>The configuration has been reloaded.</success>'
 
 # right click with the trader's clock
 spawn-trader.clock.visible: '<info-prefix/><info>The old trader is at spawn right now and disappears in {hours}h {minutes}m.</info>'
 spawn-trader.clock.hidden: '<info-prefix/><info>The old trader is travelling right now and appears in {days, plural, one {# Minecraft day} other {# Minecraft days}} ({hours}h {minutes}m real time), as long as it does not rain.</info>'
 
-# buying in the menu ({item}: the trade's name, {price}: a number)
+# buying in the menu ({amount}, {price}: numbers, {item}: the trade's name)
 spawn-trader.buy.in-progress: '<error-prefix/><error>Please wait until your current purchase is complete.</error>'
 spawn-trader.buy.database-error: '<error-prefix/><error>An error occurred. Please try again later.</error>'
 spawn-trader.buy.trader-insufficient-funds: '<error-prefix/><error>The trader does not have enough money to complete the purchase. Please try again later.</error>'
 spawn-trader.buy.insufficient-funds: '<error-prefix/><error>You do not have enough money to complete this purchase.</error>'
 spawn-trader.buy.unavailable: '<error-prefix/><error>Purchases are not possible right now. Please try again later.</error>'
-spawn-trader.buy.success: '<success-prefix/><success>You bought </success><var>1x </var>{item}<success> for </success><var>{price}CC</var><success>!</success>'
+spawn-trader.buy.success: '<success-prefix/><success>You bought </success><var>{amount}x </var>{item}<success> for </success><var>{price}CC</var><success>!</success>'
+spawn-trader.buy.trader-left: '<error-prefix/><error>The trader has already moved on.</error>'
+
+# buy menu of one trade, styled like surf-shop ({amount}, {price}, {max}: numbers, {left}/{right}/{shift}: key symbols; untagged text gets the trader's green)
+spawn-trader.buy-menu.title: 'Buy items'
+spawn-trader.buy-menu.purchase-heading: '<bold><smallcaps>Purchase information</smallcaps></bold>'
+spawn-trader.buy-menu.amount: '<spacer>-</spacer> Amount: <var>{amount}</var>'
+spawn-trader.buy-menu.total: '<spacer>-</spacer> Total price: <var>{price} CC</var>'
+spawn-trader.buy-menu.controls-heading: '<bold><smallcaps>Amount</smallcaps></bold>'
+spawn-trader.buy-menu.control-add: '<dark>▪</dark> {left}<dark>:</dark><var> +1</var>'
+spawn-trader.buy-menu.control-max: '<dark>▪</dark> {left}<spacer> + </spacer>{shift}<dark>:</dark><var> {max}</var>'
+spawn-trader.buy-menu.control-remove: '<dark>▪</dark> {right}<dark>:</dark><var> -1</var>'
+spawn-trader.buy-menu.control-min: '<dark>▪</dark> {right}<spacer> + </spacer>{shift}<dark>:</dark><var> 1</var>'
+spawn-trader.buy-menu.confirm: '<success>Buy</success>'
+spawn-trader.buy-menu.confirm-hint: '<dark>▪</dark> <spacer><bold><smallcaps>Click to buy the items.</smallcaps></bold></spacer>'
+spawn-trader.buy-menu.cancel: '<error>Cancel</error>'
 
 # broadcasts when the trader appears or leaves (one is picked at random)
 spawn-trader.broadcast.appear-1: '<info-prefix/><info>A mysterious trader has appeared at spawn!</info>'
@@ -31,12 +49,11 @@ spawn-trader.broadcast.leave-4: '<info-prefix/><info>With one last rustle, the t
 # name above the trader NPCs (one name for everyone, shown in German)
 spawn-trader.npc.name: '<var><bold><smallcaps>Travelling Trader</smallcaps></bold></var>'
 
-# trader menu
-spawn-trader.menu.title: '<var><bold><smallcaps>Travelling Trader</smallcaps></bold></var>'
-spawn-trader.menu.close: '<primary><bold><smallcaps>Close</smallcaps></bold></primary>'
-# untagged text is white
-spawn-trader.menu.price: '<dark>▪</dark> <smallcaps>Price: </smallcaps><var>{price}CC</var>'
-spawn-trader.menu.buy-hint: '<var><smallcaps>Click to buy the item.</smallcaps></var>'
+# trader menu, styled like surf-shop (untagged text gets the trader's green)
+spawn-trader.menu.title: 'Travelling Trader'
+spawn-trader.menu.sale-heading: '<bold><smallcaps>Sale information</smallcaps></bold>'
+spawn-trader.menu.price: '<spacer>-</spacer> Price: <var>{price} CC/item</var>'
+spawn-trader.menu.buy-hint: '<dark>▪</dark> <spacer><smallcaps>Click to buy the items.</smallcaps></spacer>'
 spawn-trader.menu.invisible-item-frame-description: '<spacer><smallcaps>Invisible</smallcaps></spacer>'
 spawn-trader.menu.light-block-description: '<spacer><smallcaps>Light level: 15</smallcaps></spacer>'
 spawn-trader.menu.globe-banner-pattern-description: '<spacer><smallcaps>Globe banner pattern</smallcaps></spacer>'

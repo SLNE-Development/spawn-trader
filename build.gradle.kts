@@ -4,7 +4,7 @@ plugins {
     id("dev.slne.surf.api.gradle.paper-plugin") version "+"
 }
 
-group = "dev.slne.spawn.trader"
+group = "dev.slne.surf.spawntrader"
 version = findProperty("version") as String
 
 dependencies {
@@ -21,7 +21,7 @@ tasks.test {
 }
 
 surfPaperPluginApi {
-    mainClass("dev.slne.spawn.trader.PaperMain")
+    mainClass("dev.slne.surf.spawntrader.PaperMain")
     generateLibraryLoader(false)
     foliaSupported(true)
 
