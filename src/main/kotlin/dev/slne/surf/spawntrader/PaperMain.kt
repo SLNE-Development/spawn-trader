@@ -2,6 +2,7 @@ package dev.slne.surf.spawntrader
 
 import com.github.shynixn.mccoroutine.folia.SuspendingJavaPlugin
 import dev.slne.surf.spawntrader.command.spawnTraderCommand
+import dev.slne.surf.spawntrader.config.SpawnTraderConfig
 import dev.slne.surf.spawntrader.gui.spawnTraderView
 import dev.slne.surf.spawntrader.gui.tradeBuyView
 import dev.slne.surf.spawntrader.listener.NpcInteractListener
@@ -21,6 +22,7 @@ val plugin = JavaPlugin.getPlugin(PaperMain::class.java)
 
 class PaperMain : SuspendingJavaPlugin() {
     override suspend fun onLoadAsync() {
+        SpawnTraderConfig.init()
         registerTranslations()
         spawnTraderView.register()
         tradeBuyView.register()

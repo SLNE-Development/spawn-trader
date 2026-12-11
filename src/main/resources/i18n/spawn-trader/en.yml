@@ -6,6 +6,9 @@ spawn-trader.status.hidden: '<info-prefix/><info>The spawn trader appears in {da
 spawn-trader.skip.day-skipped: '<success-prefix/><success>The current spawn trader day has been skipped.</success>'
 spawn-trader.skip.fast-forwarded: '<success-prefix/><success>Time has been fast-forwarded to the next spawn trader day.</success>'
 
+# /surfspawntrader reload
+spawn-trader.reload.done: '<success-prefix/><success>The configuration has been reloaded.</success>'
+
 # right click with the trader's clock
 spawn-trader.clock.visible: '<info-prefix/><info>The old trader is at spawn right now and disappears in {hours}h {minutes}m.</info>'
 spawn-trader.clock.hidden: '<info-prefix/><info>The old trader is travelling right now and appears in {days, plural, one {# Minecraft day} other {# Minecraft days}} ({hours}h {minutes}m real time), as long as it does not rain.</info>'

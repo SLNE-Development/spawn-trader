@@ -1,13 +1,13 @@
 package dev.slne.surf.spawntrader.service
 
-import com.github.shynixn.mccoroutine.folia.entityDispatcher
 import com.github.shynixn.mccoroutine.folia.globalRegionDispatcher
 import com.github.shynixn.mccoroutine.folia.launch
+import dev.slne.surf.spawntrader.config.SpawnTraderConfig
 import dev.slne.surf.spawntrader.gui.isTraderMenu
 import dev.slne.surf.spawntrader.plugin
-import dev.slne.surf.spawntrader.schedule.TraderLocation
 import dev.slne.surf.spawntrader.schedule.TraderSchedule
 import dev.slne.surf.api.core.util.toObjectSet
+import dev.slne.surf.api.paper.util.forEachPlayerInRegion
 import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.core.api.i18n.SurfTranslationsApi
 import dev.slne.surf.npc.api.SurfNpcApi
@@ -52,7 +52,8 @@ class TraderVisibilityService {
     var visible = false
         private set
 
-    private val npcs = ConcurrentHashMap<TraderLocation, Npc>()
+    /** The spawned NPCs by their unique name. */
+    private val npcs = ConcurrentHashMap<String, Npc>()
 
     /** Lets the trader appear or leave depending on whether [day] is one of his days. */
     fun onNewDay(day: Int) {
@@ -75,24 +76,40 @@ class TraderVisibilityService {
         deleteNpcs()
     }
 
+    /** Moves the NPCs to the locations of the current config, if the trader is around. */
+    fun respawn() {
+        if (!visible) return
+
+        plugin.launch(plugin.globalRegionDispatcher) {
+            deleteNpcs()
+            spawnNpcs()
+        }
+    }
+
     private fun spawnNpcs() {
-        TraderLocation.entries.forEach { traderLocation ->
+        SpawnTraderConfig.getConfig().locations.forEach { traderLocation ->
+            val npcName = traderLocation.npcName
+            if (npcs.containsKey(npcName)) {
+                plugin.logger.warning("Trader ${traderLocation.name} not spawned: another location has the same name")
+                return@forEach
+            }
+
             // A leftover NPC of the same name, e.g. from a reload, would otherwise stay where it is.
-            SurfNpcApi.getNpc(traderLocation.npcName)?.delete()
+            SurfNpcApi.getNpc(npcName)?.delete()
 
             val location = traderLocation.toLocation()
             if (location == null) {
                 plugin.logger.warning(
-                    "Trader $traderLocation not spawned: no world of dimension ${traderLocation.dimension} is loaded"
+                    "Trader ${traderLocation.name} not spawned: no world of dimension ${traderLocation.dimension} is loaded"
                 )
                 return@forEach
             }
 
-            npcs[traderLocation] = npc {
+            npcs[npcName] = npc {
                 displayName {
                     append(SurfTranslationsApi.translate(NPC_NAME_LANGUAGE, "spawn-trader.npc.name"))
                 }
-                uniqueName = traderLocation.npcName
+                uniqueName = npcName
                 this.location = location
                 type = EntityType.MANNEQUIN
                 skin = TRADER_SKIN
@@ -110,15 +127,13 @@ class TraderVisibilityService {
             deleteNpcs()
         }
 
-        Bukkit.getOnlinePlayers().forEach { player ->
-            withContext(plugin.entityDispatcher(player)) {
-                val context = player.openInventory.topInventory.holder as? RenderContext ?: return@withContext
+        forEachPlayerInRegion(plugin, { player ->
+            val context = player.openInventory.topInventory.holder as? RenderContext
 
-                if (context.root.isTraderMenu()) {
-                    player.closeInventory()
-                }
+            if (context != null && context.root.isTraderMenu()) {
+                player.closeInventory()
             }
-        }
+        })
 
         broadcastRandom("leave")
     }

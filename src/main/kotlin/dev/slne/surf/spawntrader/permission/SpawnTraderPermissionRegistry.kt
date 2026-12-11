@@ -9,4 +9,5 @@ object SpawnTraderPermissionRegistry : PermissionRegistry() {
     val COMMAND = create(COMMAND_BASE)
     val COMMAND_STATUS = create("$COMMAND_BASE.status")
     val COMMAND_SKIP = create("$COMMAND_BASE.skip")
+    val COMMAND_RELOAD = create("$COMMAND_BASE.reload")
 }

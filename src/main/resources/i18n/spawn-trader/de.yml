@@ -6,6 +6,9 @@ spawn-trader.status.hidden: '<info-prefix/><info>Der Spawn-Trader erscheint in {
 spawn-trader.skip.day-skipped: '<success-prefix/><success>Der aktuelle Spawn-Trader-Tag wurde übersprungen.</success>'
 spawn-trader.skip.fast-forwarded: '<success-prefix/><success>Die Zeit wurde bis zum nächsten Spawn-Trader-Tag vorgespult.</success>'
 
+# /surfspawntrader reload
+spawn-trader.reload.done: '<success-prefix/><success>Die Konfiguration wurde neu geladen.</success>'
+
 # right click with the trader's clock
 spawn-trader.clock.visible: '<info-prefix/><info>Der alte Händler ist derzeit am Spawn und verschwindet in {hours}h {minutes}m.</info>'
 spawn-trader.clock.hidden: '<info-prefix/><info>Der alte Händler ist derzeit unterwegs und erscheint in {days} Minecraft-Tagen ({hours}h {minutes}m Echtzeit), solange es nicht regnet.</info>'
